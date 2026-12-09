@@ -460,7 +460,7 @@ class LabReportBuilder
                     ],
                     [
                         'id' => 'erd',
-                        'heading' => '4.2 Database Design - Entity Relationship Diagram (ERD)',
+                        'heading' => '4.2 Database Design – Entity Relationship Diagram (ERD)',
                         'level' => 2,
                         'blocks' => [
                             [

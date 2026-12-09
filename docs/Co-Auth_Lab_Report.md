@@ -10,7 +10,7 @@
 
 ## Abstract
 
-Academic researchers, graduate students, and faculty supervisors frequently manage thesis and laboratory workflows across disconnected word processors, external reference managers, email feedback threads, and ungrounded Large Language Model (LLM) chatbots. This fragmentation introduces version collisions, desynchronized citations, corrupted clipboard typography when pasting from dark-mode interfaces, and fabricated AI references generated in a semantic vacuum. To resolve these defects, this laboratory report documents the analysis, formal software requirements specification (SRS), system design, implementation, and empirical verification of the Co-Auth Collaborative Academic Research Studio and Model Context Protocol (MCP) Platform. Built on PHP 8.4, Laravel 13.x (^13.17), Eloquent ORM (SQLite 3 / MySQL 8.0), Vite 8, Tailwind CSS 4, ES2024 JavaScript, and Laravel Reverb WebSockets, Co-Auth consolidates multi-member research workspaces, ORCID identity validation, immutable version control, CrossRef DOI/BibTeX/RIS citation pipelines, and a live in-system OOXML Lab Report Generator. Core system integrity is enforced deterministically through six implemented computer-science security structures in App\Core\Architecture: a balanced SHA-256 MerkleBinaryTree, a tamper-evident doubly linked VersionLedgerLinkedList, a depth-guarded RecursiveStructureAuditor, an acyclic 3-color DFS DependencyGraphTreeMapper, a LinearAuditSearcher, and HMAC-SHA256 sealed envelopes, alongside context-grounded AI synthesis via OpenRouter/Gemini/Groq and protected /mcp/research JSON-RPC tools. Full-stack automated verification achieved 88/88 passing PHPUnit tests (364 assertions), clean Laravel Pint PSR-12 formatting, 663 ms Vite asset bundling, live CDP demo browser validation with zero console errors, 5,129-word interactive Lab Report generation, and valid OOXML (.docx), Markdown (.md), and PDF exports.
+Academic teams and student researchers often manage thesis and capstone projects across disconnected word processors, standalone reference managers, email feedback threads, and ungrounded AI chatbots that fabricate citations. This fragmentation introduces version confusion, broken clipboard formatting when pasting from dark interfaces, and inconsistent technical documentation. This capstone project delivers and evaluates Co-Auth, a collaborative academic research studio and Model Context Protocol (MCP) platform designed to unify traceable writing, methodology alignment, cryptographic integrity verification, and automated report generation within one web workspace. Built using PHP 8.4, Laravel 13 (^13.17), Eloquent ORM (SQLite 3 / MySQL 8.0), Vite 8, Tailwind CSS 4, ES2024 JavaScript, and Laravel Reverb WebSockets, the platform implements ORCID authentication, tenant-isolated projects, CrossRef DOI/BibTeX/RIS pipelines, context-grounded AI synthesis, and one-click OOXML Lab Report compilation. Six computer-science structures in App\Core\Architecture (MerkleBinaryTree, VersionLedgerLinkedList, RecursiveStructureAuditor, DependencyGraphTreeMapper, LinearAuditSearcher, and HMAC-SHA256 envelopes) deterministically audit versions, citations, outlines, and tasks. Verification across 88 passing PHPUnit tests (364 assertions), Laravel Pint style checks, and headless Chromium live demo walkthroughs (0 console errors) demonstrated clean paste-format merging, a 5,129-word generated canvas report, and valid Word (.docx), PDF, and Markdown exports.
 
 ## 1. Introduction
 
@@ -118,13 +118,21 @@ Co-Auth functions as a self-contained collaborative web application built on the
 
 ### 3.4 External Interface Requirements
 
-User interface: Responsive HTML5/Blade pages rendered using Vite 8 and Tailwind CSS 4 with DM Mono metadata typography, Georgia/Manrope editorial paper surfaces, WCAG-visible keyboard focus rings (:focus-visible), high-contrast Studio/Focus/Review workspaces, and modal dialogs for Templates, Import/Export, Citations, Media, and Team invitations.
+#### User interface
 
-Hardware interface: Not applicable — executes entirely in standard desktop, laptop, or tablet web browsers with >=1280x720 recommended viewport (responsive down to <=850px mobile widths).
+Responsive HTML5/Blade pages styled via Vite 8 and Tailwind CSS 4 with DM Mono metadata typography, Georgia/Manrope manuscript sheets, WCAG-visible keyboard focus outlines (:focus-visible), switchable Studio/Focus/Review workspaces, three paper surface themes, and modal workflows.
 
-Software interface: PHP 8.4 (with pdo_sqlite, pdo_mysql, mbstring, xml, zip, curl, fileinfo extensions), Laravel Framework ^13.17, Laravel Cashier ^16.8, Laravel Reverb ^1.0, Laravel MCP, Composer 2.x, Node.js 22.x / npm, SQLite 3 / MySQL 8.0, and Microsoft Word / Print-PDF consumers.
+#### Hardware interface
 
-Communication interface: Stateful cookie/CSRF-protected HTTP/HTTPS REST JSON over port 8000 (local development) or Nginx port 8080/443 (Azure TLS production), WebSocket (WS/WSS) channel upgrades for Laravel Reverb presence, and outbound HTTPS TLS 1.2/1.3 REST calls to AI gateways and CrossRef API.
+Not applicable — operates as a cross-platform web application requiring only a standard client workstation, laptop, or tablet display (>=1280x720 recommended; responsive down to <=850px widths).
+
+#### Software interface
+
+PHP 8.4 (pdo_sqlite, pdo_mysql, mbstring, xml, zip, curl, fileinfo), Laravel ^13.17, Laravel Cashier ^16.8, Laravel Reverb ^1.0, Laravel MCP, Composer 2.x, Node.js 22.x / npm, SQLite 3 / MySQL 8.0, and Microsoft Word / Print-PDF readers.
+
+#### Communication interface
+
+Session/CSRF-authenticated HTTP/HTTPS REST JSON on port 8000 (local) or Nginx port 8080/443 (Azure TLS production), WebSocket (WS/WSS) upgrades for Laravel Reverb live presence, and outbound HTTPS TLS 1.2/1.3 JSON requests to AI and CrossRef APIs.
 
 ### 3.5 Data Requirements and Business Rules
 
@@ -170,7 +178,7 @@ Co-Auth adopts a three-tier Modular MVC + Domain Service Architecture reinforced
 | Core CS Vault | ArchitectureSecurityVault, MerkleBinaryTree, VersionLedgerLinkedList, RecursiveStructureAuditor, DependencyGraphTreeMapper, LinearAuditSearcher, HashIntegrityProtector | Provides deterministic SHA-256 citation Merkle roots, linked version verification, recursion depth checks, DFS cycle guards, and HMAC seals. |
 | AI, MCP & Reporting | AiGateway, IntegrationHealth, LabReportBuilder, LabReportDocxExporter, ResearchServer, ProjectContextTool, ManuscriptWorkflowTool | Routes TLS-enforced OpenAI-compatible AI requests, probes provider health, compiles OOXML .docx reports, and serves MCP JSON-RPC tools. |
 
-### 4.2 Database Design - Entity Relationship Diagram (ERD)
+### 4.2 Database Design – Entity Relationship Diagram (ERD)
 
 The database schema is normalized to Third Normal Form (3NF) across 10 core domain tables derived directly from database/migrations/2026_10_*.php. All child artifacts reference research_projects.id with cascading deletes, while project_members resolves the M:N collaboration relationship with explicit role metadata.
 
@@ -218,12 +226,12 @@ The Co-Auth UI separates serene academic reading/writing surfaces from high-cont
 
 | HTTP Method & Route | Middleware | Controller Action | Request / Response & Status Codes |
 | --- | --- | --- | --- |
-| GET /api/v1/projects/{project} | auth, project.member | ResearchProjectController@show | 200 JSON project, members, formatting, active_editor, latest_version; 403 non-member. |
-| POST /api/v1/projects/{project}/versions | auth, project.member | ResearchProjectController@storeVersion | Accepts content JSON array; returns 201 sequential version_number; 422 missing payload. |
-| GET /api/v1/projects/{project}/architecture/audit | auth, project.member | ResearchProjectController@auditArchitecture | 200 JSON 6-structure integrity booleans, Merkle root, urgent tasks, HMAC envelope. |
-| POST /api/v1/projects/{project}/ai/summary | auth, project.member, ai.access | AiController@summarize | Accepts instruction, model, temperature, depth, checklist; 200 JSON or 503 if offline. |
-| GET /api/v1/projects/{project}/lab-report | auth, project.member | ManuscriptExportController@labReportData | 200 JSON compiled HTML (with inline SVG figures), Markdown, and live metrics. |
-| GET /api/v1/projects/{project}/export/lab-report | auth, project.member | ManuscriptExportController@labReport | Query ?format=docx\|doc\|md; streams attachment binary/text with 200 OK. |
+| GET /api/v1/projects/{project} | auth, project.member | ResearchProjectController<br>@show | 200 JSON project, members, formatting, active_editor, latest_version; 403 non-member. |
+| POST /api/v1/projects/{project}<br>/versions | auth, project.member | ResearchProjectController<br>@storeVersion | Accepts content JSON array; returns 201 sequential version_number; 422 missing payload. |
+| GET /api/v1/projects/{project}<br>/architecture/audit | auth, project.member | ResearchProjectController<br>@auditArchitecture | 200 JSON 6-structure integrity booleans, Merkle root, urgent tasks, HMAC envelope. |
+| POST /api/v1/projects/{project}<br>/ai/summary | auth, project.member,<br>ai.access | AiController<br>@summarize | Accepts instruction, model, temperature, depth, checklist; 200 JSON or 503 if offline. |
+| GET /api/v1/projects/{project}<br>/lab-report | auth, project.member | ManuscriptExportController<br>@labReportData | 200 JSON compiled HTML (with inline SVG figures), Markdown, and live metrics. |
+| GET /api/v1/projects/{project}<br>/export/lab-report | auth, project.member | ManuscriptExportController<br>@labReport | Query ?format=docx\|doc\|md; streams attachment binary/text with 200 OK. |
 | POST /mcp/research | EnsureMcpAccess | ResearchServer Tools | Bearer token + project_id; 200 JSON-RPC context; 401 unauthorized; 403 outside allowlist. |
 
 ### 4.6 Security and Privacy Design
@@ -462,7 +470,7 @@ Centralizing the project graph inside Eloquent models and injecting that full re
 
 **Table 13: Technical Challenges Encountered and Implemented Mitigations**
 
-| Challenge | Impact | Action Taken | Outcome |
+| Challenge | Impact | Action Taken | Outcome / Remaining Issue |
 | --- | --- | --- | --- |
 | Dark-background HTML copied on Ctrl+V into workspace | Opaque black bars and white text obscured white manuscript pages. | Implemented clipboard plain-text merge, ancestor cleanup, #000000 Clean White default, CSS background reset, and Tx toolbar button. | Resolved; pasted text matches clean canvas ink immediately. |
 | Broken .fig-num contrast under .live-tech-ui | Figure labels rendered near-white on #fafcfb caption boxes. | Explicitly scoped .paper-figure .fig-num to #0f172a in light/sepia modes and #e2e8f0 in dark mode. | Resolved; verified crisp dark caption text in Figure 9. |

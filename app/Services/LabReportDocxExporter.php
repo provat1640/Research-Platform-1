@@ -253,9 +253,11 @@ class LabReportDocxExporter
             $runs[] = '<w:r>'.$rPr.'<w:t xml:space="preserve">'.$this->xml($line).'</w:t></w:r>';
         }
 
+        $keepNext = $isHeader ? '<w:keepNext/>' : '';
+
         return '<w:tc><w:tcPr><w:tcW w:w="'.$width.'" w:type="dxa"/>'.$shd
             .'<w:tcMar><w:top w:w="90" w:type="dxa"/><w:bottom w:w="90" w:type="dxa"/><w:left w:w="120" w:type="dxa"/><w:right w:w="120" w:type="dxa"/></w:tcMar>'
-            .'</w:tcPr><w:p><w:pPr><w:spacing w:before="0" w:after="40" w:line="240" w:lineRule="auto"/></w:pPr>'.implode('', $runs).'</w:p></w:tc>';
+            .'</w:tcPr><w:p><w:pPr>'.$keepNext.'<w:spacing w:before="0" w:after="40" w:line="240" w:lineRule="auto"/></w:pPr>'.implode('', $runs).'</w:p></w:tc>';
     }
 
     private function tocFieldXml(string $instruction): string
