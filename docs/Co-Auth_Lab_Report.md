@@ -3,20 +3,20 @@
 
 > **[USE DESIGNATED UNIVERSITY LAB REPORT COVER PAGE AS PAGE 1 WHEN BINDING]**  
 > **System:** Co-Auth Collaborative Academic Research Studio & MCP Platform  
-> **Demo Target:** `http://127.0.0.1:8000` (Project #1: *Adaptive Learning in Distributed Teams*) & Azure App Service  
-> **Verification Baseline:** PHP 8.4 · Laravel 13.x · 88/88 PHPUnit Tests Passed (364 Assertions) · Pint Passed · 0 Browser Console Errors
+> **Demo Target:** `http://127.0.0.1:8000` (Project #1: *Adaptive Learning in Distributed Teams*) & Live Azure App Service  
+> **Verification Baseline:** PHP 8.4.0 · Laravel 13.34.0 · 88/88 PHPUnit Tests Passed (364 Assertions) · Pint 99/99 Passed · Azure CI Green (/login HTTP 200)
 
 ---
 
 ## Abstract
 
-Academic teams and student researchers often manage thesis and capstone projects across disconnected word processors, standalone reference managers, email feedback threads, and ungrounded AI chatbots that fabricate citations. This fragmentation introduces version confusion, broken clipboard formatting when pasting from dark interfaces, and inconsistent technical documentation. This capstone project delivers and evaluates Co-Auth, a collaborative academic research studio and Model Context Protocol (MCP) platform designed to unify traceable writing, methodology alignment, cryptographic integrity verification, and automated report generation within one web workspace. Built using PHP 8.4, Laravel 13 (^13.17), Eloquent ORM (SQLite 3 / MySQL 8.0), Vite 8, Tailwind CSS 4, ES2024 JavaScript, and Laravel Reverb WebSockets, the platform implements ORCID authentication, tenant-isolated projects, CrossRef DOI/BibTeX/RIS pipelines, context-grounded AI synthesis, and one-click OOXML Lab Report compilation. Six computer-science structures in App\Core\Architecture (MerkleBinaryTree, VersionLedgerLinkedList, RecursiveStructureAuditor, DependencyGraphTreeMapper, LinearAuditSearcher, and HMAC-SHA256 envelopes) deterministically audit versions, citations, outlines, and tasks. Verification across 88 passing PHPUnit tests (364 assertions), Laravel Pint style checks, and headless Chromium live demo walkthroughs (0 console errors) demonstrated clean paste-format merging, a 5,129-word generated canvas report, and valid Word (.docx), PDF, and Markdown exports.
+Academic teams and student researchers often manage thesis and capstone projects across disconnected word processors, standalone reference managers, email feedback threads, and ungrounded AI chatbots that fabricate citations. This fragmentation introduces version confusion, broken clipboard formatting when pasting from dark interfaces, and inconsistent technical documentation. This capstone project delivers and evaluates Co-Auth, a collaborative academic research studio and Model Context Protocol (MCP) platform designed to unify traceable writing, methodology alignment, cryptographic integrity verification, and automated report generation within one web workspace. Built using PHP 8.4.0, Laravel 13.34.0, Eloquent ORM (SQLite 3 / MySQL 8.0), Vite 8, Tailwind CSS 4, ES2024 JavaScript, and Laravel Reverb WebSockets, the platform implements ORCID authentication, tenant-isolated projects, CrossRef DOI/BibTeX/RIS pipelines, Alice thesis co-pilot AI synthesis, and one-click OOXML Lab Report compilation. Six computer-science structures in App\Core\Architecture (MerkleBinaryTree, VersionLedgerLinkedList, RecursiveStructureAuditor, DependencyGraphTreeMapper, LinearAuditSearcher, and HMAC-SHA256 envelopes) deterministically audit versions, citations, outlines, and tasks. Verification across 88 passing PHPUnit tests (364 assertions), Laravel Pint (99 PHP files clean), green GitHub Actions CI/Azure deployment, and Chromium demo walkthroughs (0 console errors) demonstrated clean paste-format merging, a 5,129-word generated canvas report, and valid Word (.docx), PDF, and Markdown exports.
 
 ## 1. Introduction
 
 ### 1.1 Background
 
-Scientific writing and software-engineering documentation require strict alignment between research questions, chosen epistemological methodologies, verifiable primary literature, empirical evidence figures, iterative supervisor reviews, and reproducible system artifacts. In conventional academic environments, students draft text inside standalone editors (Microsoft Word or Google Docs), organize bibliographies separately in Zotero or Mendeley, exchange revisions via email attachments, track milestones in generic Kanban boards, and copy prompts into external AI chat interfaces. Co-Auth replaces that ad-hoc toolchain with a unified browser-based Research Studio engineered around shared relational persistence, real-time WebSocket awareness, deterministic cryptographic integrity checks, and protocol-driven Model Context Protocol (MCP) AI integration.
+Scientific writing and software-engineering documentation require strict alignment between research questions, chosen epistemological methodologies, verifiable primary literature, empirical evidence figures, iterative supervisor reviews, and reproducible system artifacts. In conventional academic environments, students draft text inside standalone editors (Microsoft Word or Google Docs), organize bibliographies separately in Zotero or Mendeley, exchange revisions via email attachments, track milestones in generic Kanban boards, and copy prompts into external AI chat interfaces. Co-Auth replaces that ad-hoc toolchain with a unified browser-based Research Studio engineered around shared relational persistence, real-time WebSocket awareness, deterministic cryptographic integrity checks, and protocol-driven Model Context Protocol (MCP) AI integration. Specifically, the workspace enforces five visible research traceability links: research question to methodology, methodology to evidence/citations, evidence to manuscript claims and figures, review loops to tasks/feedback/versions, and stored project context to grounded AI guidance and next actions.
 
 ### 1.2 Problem Statement
 
@@ -34,9 +34,11 @@ Overall Objective: Deliver, verify, and demonstrate a deterministic, collaborati
 
 Included Scope: (a) Email/password authentication plus strict 16-character ORCID validation; (b) Workspace management (Setup, 6 Epistemological Methodology frameworks, Excel Governance Matrix, Clean White/Warm Sepia/Academic Dark themes, Single/Two-column layouts); (c) Immutable DocumentVersion snapshots, task assignments, offset-anchored supervisor feedback, and Laravel Reverb real-time presence; (d) CrossRef DOI lookup, BibTeX batch import, and .bib/.ris/LaTeX/Word/OOXML Lab Report generation; (e) Project-grounded AI endpoints (OpenRouter, Gemini, Groq, Ollama) protected by TLS and AES-256-CBC encryption helpers, plus bearer-authenticated MCP server tools (/mcp/research); and (f) Automated PHPUnit testing and Azure App Service CI/CD.
 
-Excluded Scope & Known Limitations: (a) Native in-browser PDFLaTeX binary compilation (deferred to Overleaf via compilable .tex + .bib exports or browser Print/PDF); (b) External proprietary plagiarism database indexing (replaced by an internal abstract overlap detector rejecting >=80% Jaccard/substring similarity via PaperController); (c) Live third-party LLM output depends on runtime API credentials and network connectivity (system explicitly reports readiness/offline state rather than fabricating completions); and (d) Current concurrent editing uses debounced REST snapshots and active-editor section presence rather than sub-character CRDT operational transforms.
+Excluded Scope & Known Limitations: (a) Native in-browser PDFLaTeX binary compilation (deferred to Overleaf via compilable .tex + .bib exports or browser Print/PDF); (b) External proprietary plagiarism database indexing (replaced by an internal abstract overlap detector rejecting >=80% Jaccard/substring similarity via PaperController); (c) Live third-party LLM output depends on runtime API credentials and network connectivity (system explicitly reports readiness/offline state rather than fabricating completions); and (d) Current concurrent editing uses debounced REST snapshots and active-editor section presence rather than sub-character CRDT operational transforms, while startup scripts run queue and Laravel Reverb processes on single-instance Azure hosting without distributed Redis horizontal state.
 
 ### 1.5 Intended Users and Stakeholders
+
+The platform serves five primary stakeholder roles. In the reproducible three-member seeded workspace story (docs/PROJECT_FULL_EXPERIMENTATION_AND_DESIGN.md), Test User (test@example.com) serves as Primary Author, Mira Sen (mira@example.com) collaborates as Co-Author, and Dr. Alex Kim (alex@example.com) oversees methodological quality as Faculty Supervisor.
 
 **Table 1: Intended Users, Stakeholders, Roles, and Primary System Interactions**
 
@@ -73,12 +75,12 @@ Every functional requirement is assigned a unique identifier and expressed as an
 
 | ID | Quality Attribute | Requirement / Measurable Target | Verification Method |
 | --- | --- | --- | --- |
-| NFR-01 | Performance | 95% of local database-backed REST requests complete under 300 ms, Vite production asset bundle compiles in under 2 s, and Azure WAN requests respond within 2.0 s under <=100 concurrent users. | CDP browser probe timing, Vite build telemetry (663 ms), HTTP checks |
+| NFR-01 | Performance | 95% of local database-backed REST requests complete under 300 ms, Vite production asset bundle compiles in under 2 s, and Azure WAN requests respond within 2.0 s under <=100 concurrent users. | CDP browser probe timing, Vite build telemetry (1.54 s latest; 663 ms baseline), HTTP checks |
 | NFR-02 | Security | Passwords hashed via bcrypt (12 rounds); external AI endpoints restricted to HTTPS TLS (except local loopback); sensitive AI payloads encryptable via AES-256-CBC; MCP bearer verified with constant-time hash_equals. | Unit & feature security tests + static middleware inspection |
 | NFR-03 | Usability | An authenticated first-time researcher completes project selection, Lab Report generation, and .docx download within 3 minutes; interactive controls provide visible focus outlines and <=0 console errors. | Seeded demo browser walkthrough (0 console errors observed) |
 | NFR-04 | Reliability | Relational migrations enforce foreign-key cascades across all 10 domain tables; full automated test suite maintains 100% pass rate (88/88 tests passing, 0 skipped assertions). | php artisan test --compact regression execution |
 | NFR-05 | Compatibility | UI renders without layout clipping or uncontained horizontal overflow across desktop (1440px+) and narrow viewports (<=850px) on Chrome, Edge, Firefox, and Safari. | CSS media-query inspection & headless Chromium 1440x950 verification |
-| NFR-06 | Maintainability | PSR-12 code formatting and PHP 8.4 explicit parameter/return type declarations enforced globally by Laravel Pint and isolated Domain Service classes. | vendor/bin/pint --dirty --format agent (passed) |
+| NFR-06 | Maintainability | PSR-12 code formatting and PHP 8.4 explicit parameter/return type declarations enforced globally by Laravel Pint and isolated Domain Service classes. | php vendor/bin/pint --format agent (0 issues across all 99 PHP files) |
 
 ### 2.3 Constraints, Assumptions, and Dependencies
 
@@ -95,7 +97,7 @@ Every functional requirement is assigned a unique identifier and expressed as an
 
 ### 3.1 Product Perspective
 
-Co-Auth functions as a self-contained collaborative web application built on the Laravel 13 full-stack framework. Internally it pairs server-rendered Blade templates and ES2024 browser modules with a versioned REST API (/api/v1/*), a dedicated cryptographic audit engine (App\Core\Architecture), a real-time event broadcaster (Laravel Reverb / Echo), and an autonomous Model Context Protocol server (/mcp/research). Externally it integrates over HTTPS with AI providers (OpenRouter, Gemini, Groq, Ollama), CrossRef DOI metadata endpoints, optional Supabase REST storage, and Azure App Service hosting.
+Co-Auth functions as a self-contained collaborative web application built on the Laravel 13.34.0 full-stack framework. Internally it pairs server-rendered Blade templates and ES2024 browser modules with a versioned REST API (/api/v1/*), a dedicated cryptographic audit engine (App\Core\Architecture), a real-time event broadcaster (Laravel Reverb / Echo), and an autonomous Model Context Protocol server (/mcp/research). Externally it integrates over HTTPS with AI providers (OpenRouter, Gemini, Groq, Ollama), CrossRef DOI metadata endpoints, optional Supabase REST storage, and Azure App Service hosting.
 
 ### 3.2 Product Functions
 
@@ -103,7 +105,7 @@ Co-Auth functions as a self-contained collaborative web application built on the
 - PF-2 Academic Canvas & Paste-Merge Engine: Rich manuscript editor supporting headings, alignment, font/margin/column controls, Clean White / Warm Sepia / Academic Dark paper surfaces, 6 templates (IMRaD, IEEE/ACM, Qualitative, PRISMA, DSR, Lab Report), automatic dark-HTML paste normalization, and Tx formatting merge.
 - PF-3 Evidence, Citations & Figures Gallery: Sequential numbered Figure insertion, image uploads/URLs, BibTeX bulk import, CrossRef DOI resolution, IEEE/APA bibliography appending, and duplicate paper-abstract detection.
 - PF-4 Governance, Presence & Versioning: Assignable milestone tasks (validated against project membership), offset-anchored supervisor feedback tracking, active-editor presence heartbeats, and immutable version snapshots with one-click restore.
-- PF-5 Grounded AI Copilot, Architecture Vault & Report Exports: Zero-hallucination AI prompt pipeline, Excel Methodology Matrix, live 6-structure security verification, and one-click Lab Report generation (.docx, .doc, .md, Print/PDF) plus LaTeX (.tex) and RIS/BibTeX exports.
+- PF-5 Grounded AI Copilot, Architecture Vault & Report Exports: Zero-hallucination Alice Thesis Co-Pilot AI prompt pipeline (grounded in research question, literature, methodology, writing, citations, and defense objectives), Excel Methodology Matrix, live 6-structure security verification, and one-click Lab Report generation (.docx, .doc, .md, Print/PDF) plus LaTeX (.tex) and RIS/BibTeX exports.
 
 ### 3.3 User Classes and Characteristics
 
@@ -120,7 +122,7 @@ Co-Auth functions as a self-contained collaborative web application built on the
 
 #### User interface
 
-Responsive HTML5/Blade pages styled via Vite 8 and Tailwind CSS 4 with DM Mono metadata typography, Georgia/Manrope manuscript sheets, WCAG-visible keyboard focus outlines (:focus-visible), switchable Studio/Focus/Review workspaces, three paper surface themes, and modal workflows.
+Responsive HTML5/Blade pages styled via Vite 8.3.8 and Tailwind CSS 4 with DM Mono metadata typography, Georgia/Manrope manuscript sheets, WCAG-visible keyboard focus outlines (:focus-visible), switchable Studio/Focus/Review workspaces, exact 1 cm top workspace offset, three paper surface themes, and predictable narrow-screen collapse ordering (editor -> feedback -> team -> versions -> AI across desktop, 850px, and 520px breakpoints).
 
 #### Hardware interface
 
@@ -139,7 +141,7 @@ Session/CSRF-authenticated HTTP/HTTPS REST JSON on port 8000 (local) or Nginx po
 - DR-01 Relational Integrity: Every project sub-resource (versions, tasks, feedback, citations, papers, media, members) enforces ON DELETE CASCADE from research_projects.id so deletion leaves zero orphan records.
 - BR-01 Mandatory ORCID: Registration and login reject empty or malformed ORCID values via AuthController regex validation.
 - BR-02 Owner Protection: Project owner_id cannot be detached from project_members (HTTP 422), preventing leaderless workspaces.
-- BR-03 Strict Assignee Boundary: ProjectTaskController restricts assignee_id to users verified as owners or members of that project.
+- BR-03 Strict Assignee Boundary & Task Guardrails: ProjectTaskController enforces title <= 180 chars, validates priority (low|normal|high) and status (todo|in_progress|done), restricts assignee_id via custom closure to project owners or members, and protects standalone task PATCH/DELETE routes via controller abort_unless(..., 403) membership checks.
 - BR-04 Duplicate Abstract Prevention: PaperController computes normalized word/substring overlap against stored papers and rejects duplicates (HTTP 422).
 - BR-05 MCP Project Allowlist: ProjectContextTool and ManuscriptWorkflowTool abort with HTTP 403 unless the requested project_id appears in services.mcp.allowed_project_ids.
 
@@ -209,7 +211,7 @@ Figure 3 models the Level-1 Data Flow Architecture connecting four external enti
 
 ### 4.4 User Interface and User Experience (UI/UX) Design
 
-The Co-Auth UI separates serene academic reading/writing surfaces from high-contrast studio controls. On the login screen (Figure 4), a clean card clearly indicates local demo credentials and ORCID onboarding. The workspace dashboard (Figure 5) presents active project counts, open feedback metrics, research readiness health checks, and lifecycle navigation. Inside the project studio (Figure 6), fixed-height action controls sit 1 cm above the main workspace grid alongside a switchable Clean White (#000000 ink), Warm Sepia, and Academic Dark manuscript sheet, Split/Matrix/Canvas views, visible keyboard focus indicators, and the one-click Lab Report button.
+The Co-Auth UI separates serene academic reading/writing surfaces from high-contrast studio controls. On the login screen (Figure 4), a clean card clearly indicates local demo credentials and ORCID onboarding. The workspace dashboard (Figure 5) presents active project counts, open feedback metrics, research readiness health checks, and lifecycle navigation. Inside the project studio (Figure 6), fixed-height action controls sit 1 cm above the main workspace grid alongside a switchable Clean White (#000000 ink), Warm Sepia, and Academic Dark manuscript sheet, Split/Matrix/Canvas views, visible keyboard focus indicators, predictable narrow-viewport stacking (editor, feedback, team, versions, AI at <=850px and <=520px), and the one-click Lab Report button.
 
 ![Figure 4: Live Demo Login Screen (/login) showing Researcher Authentication and ORCID Sign-Up Entry Point.](screenshots/01_login.png)
 *Figure 4: Live Demo Login Screen (/login) showing Researcher Authentication and ORCID Sign-Up Entry Point.*
@@ -229,6 +231,7 @@ The Co-Auth UI separates serene academic reading/writing surfaces from high-cont
 | GET /api/v1/projects/{project} | auth, project.member | ResearchProjectController<br>@show | 200 JSON project, members, formatting, active_editor, latest_version; 403 non-member. |
 | POST /api/v1/projects/{project}<br>/versions | auth, project.member | ResearchProjectController<br>@storeVersion | Accepts content JSON array; returns 201 sequential version_number; 422 missing payload. |
 | GET /api/v1/projects/{project}<br>/architecture/audit | auth, project.member | ResearchProjectController<br>@auditArchitecture | 200 JSON 6-structure integrity booleans, Merkle root, urgent tasks, HMAC envelope. |
+| POST /api/v1/projects/{project}<br>/tasks & PATCH/DELETE /tasks/{task} | auth (+ project.member<br>on store) | ProjectTaskController<br>@store, @update, @destroy | Validates assignee membership closure (201), updates todo\|in_progress\|done state or deletes with controller abort_unless 403 guard. |
 | POST /api/v1/projects/{project}<br>/ai/summary | auth, project.member,<br>ai.access | AiController<br>@summarize | Accepts instruction, model, temperature, depth, checklist; 200 JSON or 503 if offline. |
 | GET /api/v1/projects/{project}<br>/lab-report | auth, project.member | ManuscriptExportController<br>@labReportData | 200 JSON compiled HTML (with inline SVG figures), Markdown, and live metrics. |
 | GET /api/v1/projects/{project}<br>/export/lab-report | auth, project.member | ManuscriptExportController<br>@labReport | Query ?format=docx\|doc\|md; streams attachment binary/text with 200 OK. |
@@ -237,7 +240,7 @@ The Co-Auth UI separates serene academic reading/writing surfaces from high-cont
 ### 4.6 Security and Privacy Design
 
 - Authentication and Authorization: Encrypted Laravel session cookies, CSRF token enforcement across state-changing browser APIs, bcrypt-12 password hashing, mandatory unique ORCID registration check, EnsureProjectMember project isolation, and hash_equals constant-time bearer verification on /mcp/research.
-- Data Protection: AiGateway::validateTransportSecurity() enforces HTTPS TLS for all external AI requests (allowing HTTP only on localhost Ollama); optional sensitive prompts and outputs can be encrypted at rest using Laravel Crypt::encryptString (AES-256-CBC). Production credentials and API keys remain exclusively inside environment variables / GitHub Actions secrets.
+- Data Protection: AiGateway::validateTransportSecurity() enforces HTTPS TLS for all external AI requests (allowing HTTP only on localhost Ollama), pairs all outbound AI/Supabase calls with bounded connect/request timeouts and safe client error responses, supports optional AES-256-CBC at-rest payload encryption via Crypt::encryptString, treats model outputs strictly as untrusted text (never eval/SQL/shell executed), and isolates optional Supabase sync behind local-database-first boundaries. Production credentials remain exclusively inside environment variables / GitHub Actions secrets, and health endpoints return only ready|configured|not_configured|unreachable status without leaking keys.
 - Input Validation: Strict server-side Laravel validation rules restrict enums, string bounds, numeric intervals, and email existence; all queries use parameterized Eloquent bindings; exported XML and HTML strings pass explicit ENT_XML1 and e() escaping.
 - Audit and Recovery: DocumentVersion records are strictly immutable (append-only version numbering), linked in a doubly linked hash ledger, and sealed alongside Merkle citation hashes via HMAC-SHA256.
 
@@ -249,8 +252,8 @@ The Co-Auth UI separates serene academic reading/writing surfaces from high-cont
 
 | Layer / Purpose | Technology and Version | Reason for Selection |
 | --- | --- | --- |
-| Frontend | Laravel Blade Views, ES2024 Vanilla JS, Vite ^8.0.0, Tailwind CSS ^4.0.0, Laravel Echo ^2.5.0, Pusher JS ^8.6.0 | Fast DOM typesetting inside contenteditable canvas without heavy JS framework runtime overhead; 663 ms Vite builds. |
-| Backend | PHP 8.4.0, Laravel Framework ^13.17, Laravel Cashier ^16.8, Laravel Reverb ^1.0, Laravel MCP, PHP ZipArchive | Strong typing, clean middleware routing, built-in WebSockets, native MCP endpoint support, and dependency-free OOXML .docx generation. |
+| Frontend | Laravel Blade Views, ES2024 Vanilla JS, Vite 8.3.8 (^8.0.0), Tailwind CSS ^4.0.0, Laravel Echo ^2.5.0, Pusher JS ^8.6.0 | Fast DOM typesetting inside contenteditable canvas without heavy JS framework runtime overhead; 1.54 s production build. |
+| Backend | PHP 8.4.0, Laravel Framework 13.34.0 (^13.17), Laravel Cashier ^16.8, Laravel Reverb ^1.0, Laravel MCP, PHP ZipArchive | Strong typing, clean middleware routing, built-in WebSockets, native MCP endpoint support, and dependency-free OOXML .docx generation. |
 | Database | SQLite 3 (demo database/database.sqlite) & MySQL 8.0 compatible Eloquent migrations | Zero-setup reproducible demo execution paired with strict relational foreign-key production scaling. |
 | Tools / Deployment | PHPUnit ^12.5.12, Laravel Pint ^1.27, GitHub Actions, Nginx + PHP-FPM 8.4, Azure App Service | Automated code-style gating, isolated migration-backed feature testing, and continuous cloud delivery. |
 
@@ -287,6 +290,8 @@ Algorithm 1: Balanced Merkle Binary Tree Construction & Deterministic Hashing (M
 
 Purpose: Deterministically index sorted citation entries into a height-balanced BST and calculate a SHA-256 Merkle root so any citation tamper invalidates the digest. | Input: Associative array elements (n citations). | Output: Root SHA-256 hash R. | Preconditions: All keys are unique strings.
 
+Pseudocode:
+
 ```text
 BEGIN
   SORT elements ASCENDING BY key
@@ -316,6 +321,8 @@ Algorithm 2: Tamper-Evident Doubly Linked Version Ledger Verification (VersionLe
 
 Purpose: Audit sequential manuscript snapshots to detect any payload alteration or broken hash link. | Input: Doubly linked list head node (v versions). | Output: Verification result {valid, broken_at_version, message}. | Preconditions: Versions ordered by version_number.
 
+Pseudocode:
+
 ```text
 BEGIN
   IF head == NULL THEN
@@ -342,6 +349,8 @@ Time complexity: O(v) for a single linear pass across v stored snapshots. | Spac
 Algorithm 3: 3-Color DFS Cycle Detection on Outline & Task Dependency Graph (DependencyGraphTreeMapper.php)
 
 Purpose: Detect circular dependency loops across manuscript outlines and milestone tasks. | Input: Directed graph G = (V, E). | Output: Cycle path array or NULL if acyclic DAG. | Preconditions: Nodes added via mapTreeToGraph and addDependency.
+
+Pseudocode:
 
 ```text
 BEGIN
@@ -376,6 +385,8 @@ Algorithm 4: Clipboard Dark-Style Merge & Canvas Sanitization (workspace.js)
 
 Purpose: Prevent foreign dark background styles and high-luminance text from corrupting #editor-canvas upon Ctrl+V paste or drop while keeping .cite-ref, .paper-figure, and report tables intact. | Input: ClipboardEvent e and DOM root #editor-canvas. | Output: Normalized plain #000000 text inside editor. | Preconditions: Focus inside contenteditable canvas.
 
+Pseudocode:
+
 ```text
 BEGIN
   rawText <- clipboard.getData("text/plain")
@@ -403,6 +414,7 @@ Time complexity: O(m) linear traversal over m DOM elements inside #editor-canvas
 - In-System OOXML Word Report Engine: LabReportBuilder::buildStructuredReport() composes live Eloquent relationships alongside ArchitectureSecurityVault and IntegrationHealth telemetry, and LabReportDocxExporter compiles standards-compliant OOXML archives using PHP's built-in ZipArchive (with Heading1-3 outlines, shaded pseudocode boxes, navy #17365D table headers, headers/footers, and updateFields flags).
 - Live Canvas Visualization & Contrast Integrity: LabReportBuilder::toHtml() embeds inline vector Architecture, ERD, and DFD diagrams inside protected .paper-figure blocks while resources/css/app.css guarantees plain black (#000000) ink on Clean White sheets and fixes .fig-num contrast inside .live-tech-ui.
 - MCP Test Bug Resolution: Upstream McpResearchServerTest::test_manuscript_workflow_tool_rejects_projects_outside_its_allowlist previously failed because Symfony HttpException stores HTTP status in getStatusCode() (403) while Exception::getCode() remains 0. Replacing expectExceptionCode(403) with an explicit $exception->getStatusCode() === 403 assertion restored clean 100% CI passes.
+- Controller-Level Task Guards & Alice Co-Pilot Contract: ProjectTaskController validates assignee_id membership on store() and enforces explicit abort_unless(..., 403) checks on direct PATCH /tasks/{task} and DELETE /tasks/{task} routes, while .camber/agent-context/Thesis_Copilot/instruction.md defines the Alice Thesis Co-Pilot persona spanning 6 methodological, citation-auditing, and defense-preparation objectives.
 
 ### 5.5 Deployment and Configuration
 
@@ -410,7 +422,7 @@ Local Workspace Initialization: Developers clone the repository, run composer ru
 
 ### 5.6 Testing and Verification
 
-Verification combines unit algorithmic testing (CoreArchitectureTest), Laravel HTTP integration testing across 7 Feature suites (LabReportGenerationTest, McpResearchServerTest, CoreArchitectureAndAiAccessTest, ResearchProjectApiTest, CitationAndMediaApiTest, ManuscriptImportExportTest, PlaybookMatrixTest), Laravel Pint PSR-12 checks, Vite bundler checks, and headless Edge CDP browser automation against the running demo server.
+Verification combines unit algorithmic testing (CoreArchitectureTest), Laravel HTTP integration testing across 7 Feature suites (LabReportGenerationTest, McpResearchServerTest, CoreArchitectureAndAiAccessTest, ResearchProjectApiTest, CitationAndMediaApiTest, ManuscriptImportExportTest, and PlaybookMatrixTest covering all 27 Playbook AUTH/DATA/AI/INT/UI/PERF scenarios), the 5 AI Design Contract experiments and 4 Visual Layout experiments (PROJECT_FULL_EXPERIMENTATION_AND_DESIGN.md), Laravel Pint PSR-12 checks across all 99 PHP files, Vite bundler verification, GitHub Actions CI/CD gates, and Edge CDP browser automation against the running demo server.
 
 **Table 11: End-to-End Test Cases and Observed Verification Results (TC-01 to TC-09)**
 
@@ -424,9 +436,9 @@ Verification combines unit algorithmic testing (CoreArchitectureTest), Laravel H
 | TC-06 | FR-07 | Invoke ManuscriptWorkflowTool with disallowed project ID 999999. | HttpException thrown with HTTP status 403. | Fixed McpResearchServerTest line 73-80; 4/4 tests & 9 assertions pass. | Pass |
 | TC-07 | FR-08 | Click Lab Report button on demo workspace #1 (/projects/1). | Editor populates 8 SRS/Design/Results sections + SVG diagrams + live word count. | Canvas populated 5,129 words / 41,727 chars, computed p color rgb(0, 0, 0), 0 console errors. | Pass |
 | TC-08 | FR-08 | Fetch /api/v1/projects/1/export/lab-report?format=docx & inspect XML. | HTTP 200 OOXML .docx archive containing valid document.xml, styles.xml, settings.xml. | Live browser probe returned HTTP 200, 26,229 bytes; LabReportGenerationTest asserts valid Zip. | Pass |
-| TC-09 | NFR-01..06 | Execute vendor/bin/pint, npm run build, and full php artisan test --compact. | Zero style defects, clean Vite bundle, 100% PHPUnit pass rate. | Pint passed; Vite built in 663 ms; PHPUnit 88 passed / 0 failed (364 assertions). | Pass |
+| TC-09 | NFR-01..06 | Execute php vendor/bin/pint, npm run build, full php artisan test --compact, and GitHub Actions CI/Azure deploy. | Zero style defects across 99 PHP files, clean Vite bundle, 100% PHPUnit pass, green CI/CD. | Pint passed (99/99 files); Vite built in 1.54 s; PHPUnit 88 passed / 0 failed (364 assertions); Laravel Run 48354784270 & Azure Run 48354792330 succeeded (Azure /login HTTP 200). | Pass |
 
-Summarize test outcomes: Total automated PHPUnit tests executed = 88; Passed = 88 (364 assertions); Failed = 0; Blocked = 0; Unresolved defects = 0. The single pre-existing test failure in upstream McpResearchServerTest (HttpException::getCode() vs getStatusCode()) was diagnosed, fixed, and verified passing cleanly alongside live CDP verification (0 console errors).
+Test Verification Summary: Total automated PHPUnit tests executed = 88; Passed = 88 (364 assertions); Failed = 0; Blocked = 0; Unresolved defects = 0. All 27 Quality-Security-Productivity Playbook scenarios passed via automated assertions, Pint verified 99 PHP files with zero style violations, and both GitHub Actions pipelines (Laravel CI #48354784270 and Deploy Co-Auth to Azure App Service #48354792330) finished with success status (live Azure endpoint /login returning HTTP 200).
 
 ## 6. Results and Discussion
 
@@ -460,7 +472,7 @@ Exercising the live demo website (http://127.0.0.1:8000) on Project #1 ('Adaptiv
 | FR-06 | 6 CS data structures + HMAC seal audit | ArchitectureSecurityVault returns PASS badge & 8FFC43B9... Merkle root on live demo (Figure 10). | Met |
 | FR-07 | Context-grounded AI & MCP project allowlist | OpenRouter ONLINE check passed; McpResearchServerTest 4/4 assertions pass. | Met |
 | FR-08 | In-system Lab Report generator (.docx, .md, canvas) | Live canvas generated 5,129 words; HTTP 200 returned valid 26,229-byte OOXML .docx. | Met |
-| NFR-01..NFR-06 | Latency, TLS/AES security, UI responsiveness, 100% tests, Pint style | 88/88 PHPUnit pass, Pint pass, Vite build 663 ms, 0 browser console errors. | Met |
+| NFR-01..NFR-06 | Latency, TLS/AES security, UI responsiveness, 100% tests, Pint style | 88/88 PHPUnit pass, Pint pass (99/99 files), Vite build 1.54 s, Azure deploy HTTP 200, 0 browser console errors. | Met |
 
 ### 6.3 Discussion
 
@@ -487,7 +499,7 @@ Centralizing the project graph inside Eloquent models and injecting that full re
 
 ### 7.1 Individual Contribution Matrix
 
-Contributions below reflect verifiable Git commit history across the Co-Auth Research Platform repository (60+ repository commits inspected cleanly by author email and pull history).
+Contributions below reflect verifiable Git commit history across the Co-Auth Research Platform repository (60+ commits inspected cleanly by author email and pull history) alongside open engineering design and verification artifacts. Responsibilities are attributed transparently per contributor without assigning arbitrary equal percentages.
 
 **Table 14: Evidence-Based Group Contribution Matrix Grounded in Repository History**
 
@@ -499,4 +511,4 @@ Contributions below reflect verifiable Git commit history across the Co-Auth Res
 
 ## 8. Conclusion
 
-The Co-Auth Collaborative Academic Research Studio and MCP Platform successfully resolves research tool fragmentation by unifying ORCID-authenticated team collaboration, clean academic typesetting with dark-paste normalization, relational evidence and citation pipelines, six verified CS cryptographic integrity structures, context-grounded AI synthesis, and automated Lab Report generation inside one cohesive Laravel 13 application. Through end-to-end automated testing (88/88 PHPUnit tests passing across 364 assertions), PSR-12 Pint verification, clean 663 ms Vite builds, and live Chromium DevTools walkthroughs generating a 5,129-word canvas report and 26,229-byte OOXML .docx export with zero console errors, all functional and non-functional objectives were rigorously achieved. The highest-value next engineering step is introducing real-time CRDT synchronization atop Laravel Reverb for multi-author simultaneous paragraph editing alongside continuous Azure production telemetry.
+The Co-Auth Collaborative Academic Research Studio and MCP Platform successfully resolves research tool fragmentation by unifying ORCID-authenticated team collaboration, clean academic typesetting with dark-paste normalization, relational evidence and citation pipelines, six verified CS cryptographic integrity structures, Alice context-grounded AI synthesis, and automated Lab Report generation inside one cohesive Laravel 13.34.0 application. Through end-to-end automated testing (88/88 PHPUnit tests passing across 364 assertions), PSR-12 Pint verification across all 99 PHP files, clean 1.54 s Vite production builds, green GitHub Actions Azure CI/CD deployment, and Chromium live demo walkthroughs generating a 5,129-word canvas report and 26,229-byte OOXML .docx export with zero console errors, all functional and non-functional objectives were rigorously achieved. The highest-value next engineering step is introducing real-time CRDT synchronization atop Laravel Reverb for multi-author simultaneous paragraph editing alongside continuous Azure production telemetry.
