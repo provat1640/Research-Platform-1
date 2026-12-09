@@ -3,6 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\ResearchProject;
+use App\Services\LabReportBuilder;
+use App\Services\LabReportDocxExporter;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
@@ -149,6 +152,67 @@ class ManuscriptExportController extends Controller
         $text = strip_tags($text);
 
         return trim($text);
+    }
+
+    /**
+     * Return structured project-grounded Lab Report payload (HTML, Markdown, metrics) for live canvas insertion.
+     */
+    public function labReportData(ResearchProject $project, LabReportBuilder $builder): JsonResponse
+    {
+        $report = $builder->buildStructuredReport($project);
+
+        return response()->json([
+            'data' => [
+                'metrics' => $report['metrics'],
+                'html' => $builder->toHtml($report),
+                'markdown' => $builder->toMarkdown($report),
+                'sections' => $report['sections'],
+            ],
+        ]);
+    }
+
+    /**
+     * Download a complete Lab Report in OOXML Word (.docx), legacy Word (.doc), or Markdown (.md).
+     */
+    public function labReport(
+        Request $request,
+        ResearchProject $project,
+        LabReportBuilder $builder,
+        LabReportDocxExporter $docxExporter
+    ): Response {
+        $format = strtolower((string) $request->query('format', 'docx'));
+        $report = $builder->buildStructuredReport($project);
+        $slug = Str::slug($project->title ?: 'research-project');
+
+        if ($format === 'md' || $format === 'markdown') {
+            $markdown = $builder->toMarkdown($report);
+
+            return response($markdown, 200, [
+                'Content-Type' => 'text/markdown; charset=utf-8',
+                'Content-Disposition' => "attachment; filename=\"{$slug}-lab-report.md\"",
+            ]);
+        }
+
+        if ($format === 'doc') {
+            $htmlBody = $builder->toHtml($report);
+            $title = htmlspecialchars($project->title ?: 'Lab Report');
+            $docHtml = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">'
+                .'<head><meta charset="utf-8"><title>'.$title.'</title>'
+                .'<style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.5;margin:1in;color:#111827;}h2{color:#17365D;font-size:15pt;margin-top:18pt;}h3{color:#1F4E79;font-size:12pt;margin-top:12pt;}table{width:100%;border-collapse:collapse;margin:12pt 0;}th{background:#17365D;color:#fff;padding:6pt;border:1pt solid #94a3b8;}td{border:1pt solid #cbd5e1;padding:6pt;}pre{background:#f4f6f9;border-left:3pt solid #17365D;padding:8pt;font-family:Consolas,monospace;font-size:9.5pt;white-space:pre-wrap;}</style>'
+                .'</head><body>'.$htmlBody.'</body></html>';
+
+            return response($docHtml, 200, [
+                'Content-Type' => 'application/msword; charset=utf-8',
+                'Content-Disposition' => "attachment; filename=\"{$slug}-lab-report.doc\"",
+            ]);
+        }
+
+        $docxBinary = $docxExporter->compile($report);
+
+        return response($docxBinary, 200, [
+            'Content-Type' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+            'Content-Disposition' => "attachment; filename=\"{$slug}-lab-report.docx\"",
+        ]);
     }
 
     /**

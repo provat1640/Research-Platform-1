@@ -34,6 +34,8 @@ Route::prefix('v1')->middleware('auth')->group(function (): void {
         Route::delete('/projects/{project}/citations/{citation}', [CitationController::class, 'destroy']);
         Route::get('/projects/{project}/export/latex', [ManuscriptExportController::class, 'latex']);
         Route::get('/projects/{project}/export/word', [ManuscriptExportController::class, 'word']);
+        Route::get('/projects/{project}/lab-report', [ManuscriptExportController::class, 'labReportData']);
+        Route::get('/projects/{project}/export/lab-report', [ManuscriptExportController::class, 'labReport']);
         Route::get('/projects/{project}/media', [ProjectMediaController::class, 'index']);
         Route::post('/projects/{project}/media', [ProjectMediaController::class, 'store']);
         Route::delete('/projects/{project}/media/{media}', [ProjectMediaController::class, 'destroy']);

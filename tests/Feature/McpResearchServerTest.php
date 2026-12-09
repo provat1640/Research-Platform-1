@@ -70,12 +70,14 @@ class McpResearchServerTest extends TestCase
         $project = ResearchProject::create(['owner_id' => $user->id, 'title' => 'Restricted Project']);
         config()->set('services.mcp.allowed_project_ids', '999999');
 
-        $this->expectException(HttpException::class);
-        $this->expectExceptionCode(403);
-
-        (new ManuscriptWorkflowTool)->handle(new Request([
-            'project_id' => $project->id,
-            'stage' => 'authorship',
-        ]));
+        try {
+            (new ManuscriptWorkflowTool)->handle(new Request([
+                'project_id' => $project->id,
+                'stage' => 'authorship',
+            ]));
+            $this->fail('Expected HttpException with status 403 was not thrown.');
+        } catch (HttpException $exception) {
+            $this->assertSame(403, $exception->getStatusCode());
+        }
     }
 }

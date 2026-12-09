@@ -131,7 +131,9 @@ body.layout-review .workspace-grid { grid-template-columns: 1.1fr 0.9fr; }
 .paper-figure { margin: 28px 0; padding: 14px; background: #fafcfb; border: 1px solid #e3ebe8; border-radius: 6px; text-align: center; }
 .paper-figure img { max-width: 100%; height: auto; border-radius: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
 .paper-figure figcaption { margin-top: 10px; font-size: 12px; color: #060a0b; line-height: 1.5; font-style: italic; }
-.paper-figure .fig-num { font-weight: 700; font-style: normal; color: var(--ink); margin-right: 4px; }
+.paper-figure .fig-num { font-weight: 700; font-style: normal; color: #0f172a; margin-right: 4px; }
+body.theme-academic-dark .paper-figure figcaption,
+body.theme-academic-dark .paper-figure .fig-num { color: #e2e8f0; }
 
 /* In-Context Citation Chips */
 .cite-ref { display: inline-flex; align-items: center; padding: 1px 5px; margin: 0 2px; background: #e3f2ef; color: var(--teal-dark); font: 11px 'DM Mono', monospace; font-weight: 600; border-radius: 3px; border: 1px solid #c2e2db; cursor: pointer; user-select: none; }
@@ -2753,8 +2755,51 @@ body.theme-academic-dark .editor-canvas,
 }
 
 /* Strip foreign background shading from pasted or restored manuscript text */
-.editor-canvas *:not(.cite-ref):not(.paper-figure):not(.paper-figure *):not(.paper-references):not(.paper-references *):not(.manuscript-section-rule):not(.manuscript-section-rule *):not(.paper-methodology-table):not(.paper-methodology-table *) {
+.editor-canvas *:not(.cite-ref):not(.paper-figure):not(.paper-figure *):not(.paper-references):not(.paper-references *):not(.manuscript-section-rule):not(.manuscript-section-rule *):not(.paper-methodology-table):not(.paper-methodology-table *):not(.lab-report-cover):not(.lab-report-cover *):not(.lab-pseudocode) {
     background: transparent !important;
     background-color: transparent !important;
     background-image: none !important;
+}
+
+.toolbar-chip-report {
+    border-color: #99f6e4;
+    background: #f0fdfa;
+    color: #0f766e;
+}
+
+.toolbar-chip-report:hover {
+    background: #ccfbf1;
+    border-color: #0f766e;
+}
+
+.editor-canvas .lab-report-cover {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #17365D;
+    padding: 14px 18px;
+    margin-bottom: 24px;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #0f172a;
+}
+
+.editor-canvas .lab-pseudocode {
+    background: #f4f6f9;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #17365D;
+    padding: 12px 16px;
+    margin: 12px 0 20px;
+    font-family: 'DM Mono', Consolas, monospace;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #0f172a;
+    white-space: pre-wrap;
+    border-radius: 4px;
+}
+
+.editor-canvas .paper-methodology-table th {
+    background: #17365D;
+    color: #ffffff;
+    border-color: #17365D;
 }

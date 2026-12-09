@@ -574,6 +574,43 @@ const PAPER_TEMPLATES = {
         <h2>6. Theoretical & Practical Contributions</h2>
         <p>Articulate design principles and reusable prescriptive knowledge derived from the creation process.</p>
     `,
+
+    lab_report: `
+        <h2>Abstract</h2>
+        <p><em>[150-250 word overview covering problem statement, objective, proposed solution, major features, technology stack, implementation, and verified outcome.]</em></p>
+        <h2>1. Introduction</h2>
+        <h3>1.1 Background</h3>
+        <p>[Describe the domain and why the problem matters.]</p>
+        <h3>1.2 Problem Statement</h3>
+        <p>[Identify affected stakeholders and limitations of existing workflows.]</p>
+        <h3>1.3 Project Objectives</h3>
+        <ul><li>Overall Objective: [One clear sentence]</li><li>SO-1 / SO-2 / SO-3: [Specific measurable objectives]</li></ul>
+        <h3>1.4 Scope and Limitations</h3>
+        <p>[Included scope, exclusions, assumptions, and constraints.]</p>
+        <h3>1.5 Intended Users and Stakeholders</h3>
+        <p>[Summarize user roles and expected interactions.]</p>
+        <h2>2. Requirements Analysis</h2>
+        <h3>2.1 Functional Requirements</h3>
+        <p>[Unique IDs FR-01..FR-N using "The system shall..." with acceptance criteria.]</p>
+        <h3>2.2 Non-Functional Requirements</h3>
+        <p>[Performance, Security, Usability, Reliability, Compatibility, Maintainability targets.]</p>
+        <h3>2.3 Constraints, Assumptions, and Dependencies</h3>
+        <p>[Technical constraints, assumptions, and third-party APIs.]</p>
+        <h2>3. Software Requirements Specification (SRS)</h2>
+        <h3>3.1 Product Perspective & 3.2 Product Functions</h3>
+        <h3>3.3 User Classes & 3.4 External Interfaces</h3>
+        <h3>3.5 Data Requirements & 3.6 Use Cases & 3.7 Acceptance Criteria</h3>
+        <h2>4. System Design</h2>
+        <h3>4.1 Architecture · 4.2 ERD · 4.3 DFD · 4.4 UI/UX · 4.5 API · 4.6 Security</h3>
+        <h2>5. Implementation</h2>
+        <h3>5.1 Tech Stack · 5.2 Folder Structure · 5.3 Algorithms & Pseudocode · 5.4 Key Details · 5.5 Deployment · 5.6 Testing</h3>
+        <h2>6. Results and Discussion</h2>
+        <h3>6.1 Implemented Features · 6.2 Requirements Evaluation · 6.3 Discussion · 6.4 Challenges · 6.5 Limitations</h3>
+        <h2>7. Student Contributions and Team Collaboration</h2>
+        <p>[7.1 Individual Contribution Matrix]</p>
+        <h2>8. Conclusion</h2>
+        <p>[Summary of achievements and key next step.]</p>
+    `,
 };
 
 // ================= 3. CORE ARCHITECTURE AUDIT & ENVIRONMENT LOADER =================
@@ -1059,7 +1096,7 @@ const insertFigureIntoEditor = (mediaItem) => {
     document.querySelector('#media-dialog')?.close();
 };
 
-const EDITOR_PROTECTED_SELECTOR = '.cite-ref, .paper-figure, .paper-references, .manuscript-section-rule, .paper-methodology-table';
+const EDITOR_PROTECTED_SELECTOR = '.cite-ref, .paper-figure, .paper-references, .manuscript-section-rule, .paper-methodology-table, .lab-report-cover, .lab-pseudocode';
 
 const isLightOrInvisibleColor = (value) => {
     if (!value) return false;
@@ -1436,6 +1473,71 @@ document.querySelectorAll('[data-template-id]').forEach((btn) => {
             }
         }
     });
+});
+
+// Generate live project-grounded Lab Report directly from the existing website data
+const generateLiveLabReport = async (triggerBtn) => {
+    if (!editor) return;
+    const originalHtml = triggerBtn?.innerHTML;
+    if (triggerBtn) {
+        triggerBtn.disabled = true;
+        triggerBtn.textContent = 'Generating…';
+    }
+    if (saveState) {
+        saveState.textContent = 'Compiling live Lab Report…';
+    }
+
+    try {
+        const response = await fetch(`/api/v1/projects/${projectId}/lab-report`, {
+            headers: { Accept: 'application/json' },
+        });
+        if (!response.ok) {
+            throw new Error(`Unable to compile lab report (HTTP ${response.status}).`);
+        }
+        const payload = await response.json();
+        const html = payload?.data?.html;
+        if (!html) {
+            throw new Error('Lab Report endpoint returned an empty document.');
+        }
+
+        editor.innerHTML = html;
+        sanitizeEditorFormatting(editor);
+        updateManuscriptStats();
+
+        document.querySelector('#template-dialog')?.close();
+        document.querySelector('#io-dialog')?.close();
+
+        const canvasViewBtn = document.querySelector('.view-switch-btn[data-view-mode="canvas"]');
+        if (canvasViewBtn) {
+            document.querySelectorAll('.view-switch-btn').forEach((b) => b.classList.remove('is-active'));
+            canvasViewBtn.classList.add('is-active');
+        }
+        if (excelMatrixWrapper) {
+            excelMatrixWrapper.style.display = 'none';
+        }
+        if (paperSheetViewport) {
+            paperSheetViewport.style.display = 'flex';
+        }
+        document.querySelector('#stage-presentation')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+        if (saveState) {
+            saveState.textContent = 'Live Lab Report generated — Save version or Download .docx';
+        }
+    } catch (error) {
+        console.error('Lab Report generation failed:', error);
+        if (saveState) {
+            saveState.textContent = error.message || 'Lab Report generation failed';
+        }
+    } finally {
+        if (triggerBtn) {
+            triggerBtn.disabled = false;
+            triggerBtn.innerHTML = originalHtml;
+        }
+    }
+};
+
+document.querySelectorAll('[data-generate-lab-report]').forEach((btn) => {
+    btn.addEventListener('click', () => generateLiveLabReport(btn));
 });
 
 // Apply Methodology from Modal

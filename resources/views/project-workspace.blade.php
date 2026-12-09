@@ -210,6 +210,9 @@
                                 <button type="button" class="toolbar-chip-btn" id="btn-open-templates" title="Choose a ready-to-use research paper template">
                                     <span class="icon">📄</span> Templates
                                 </button>
+                                <button type="button" class="toolbar-chip-btn toolbar-chip-report" id="btn-generate-lab-report" data-generate-lab-report="canvas" title="Generate a complete, project-grounded Lab Report directly in the canvas">
+                                    <span class="icon">📋</span> Lab Report
+                                </button>
                                 <button type="button" class="toolbar-chip-btn toolbar-chip-excel" id="btn-open-excel-matrix" title="Open Microsoft Excel Methodology & Section Matrix">
                                     <span class="icon" style="color: #107c41;">📊</span> Excel Matrix
                                 </button>
@@ -1313,6 +1316,21 @@
                         </div>
                         <button type="button" class="button button-primary button-full" data-template-id="dsr_framework">Use DSR Template</button>
                     </div>
+
+                    <div class="template-card">
+                        <div class="template-card-top">
+                            <span class="template-badge">Software Engineering</span>
+                            <h3>Academic Project / Lab Report (Full Template)</h3>
+                        </div>
+                        <p class="template-desc">Complete 8-section lab & SRS report template (Requirements FR/NFR, ERD, DFD, Pseudocode, Testing & Contributions) populated dynamically from this project.</p>
+                        <div class="template-sections">
+                            <span>Abstract</span><span>1. Intro</span><span>2. Req</span><span>3. SRS</span><span>4. Design</span><span>5. Impl</span><span>6. Results</span><span>7-8. End</span>
+                        </div>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            <button type="button" class="button button-primary" style="flex: 1;" data-generate-lab-report="canvas">Generate Live Lab Report</button>
+                            <button type="button" class="button button-quiet" data-template-id="lab_report">Blank Outline</button>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="dialog-actions">
@@ -1496,6 +1514,19 @@
                 <!-- IO TAB 1: EXPORT -->
                 <div class="io-panel is-active" id="io-panel-export">
                     <div class="io-grid">
+                        <div class="io-card">
+                            <div class="io-card-icon" style="background: #ecfeff; color: #0e7490;">📋</div>
+                            <div class="io-card-body">
+                                <h3>System Lab Report (.docx / .md)</h3>
+                                <p>Native OOXML Word (.docx) with live TOC fields, FR/NFR SRS tables, ERD/DFD schemas, pseudocode, test evidence, and live project metrics.</p>
+                                <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                                    <a href="/api/v1/projects/{{ $project->id }}/export/lab-report?format=docx" class="button button-primary button-sm" id="btn-export-lab-docx" download>Download .docx Report</a>
+                                    <a href="/api/v1/projects/{{ $project->id }}/export/lab-report?format=md" class="button button-quiet button-sm" id="btn-export-lab-md" download>Download .md</a>
+                                    <button type="button" class="button button-quiet button-sm" data-generate-lab-report="canvas">Load into Editor</button>
+                                </div>
+                            </div>
+                        </div>
+
                         <div class="io-card">
                             <div class="io-card-icon" style="background: #eef2ff; color: #4338ca;">📄</div>
                             <div class="io-card-body">
